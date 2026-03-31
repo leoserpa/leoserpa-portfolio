@@ -1,0 +1,62 @@
+﻿[
+    {
+        "name":  "leoserpa",
+        "description":  null,
+        "language":  null,
+        "html_url":  "https://github.com/leoserpa/leoserpa"
+    },
+    {
+        "name":  "dax-copilot-context-aware-ai-agent",
+        "description":  "🧠 Context-aware AI Agent for Power BI (DAX/M) and 100% Secure Star Schema modeling (Agno + Gemini).",
+        "language":  "Python",
+        "html_url":  "https://github.com/leoserpa/dax-copilot-context-aware-ai-agent"
+    },
+    {
+        "name":  "academic-exercises",
+        "description":  "Este repositório reúne exercícios acadêmicos realizados durante minha graduação.",
+        "language":  "Jupyter Notebook",
+        "html_url":  "https://github.com/leoserpa/academic-exercises"
+    },
+    {
+        "name":  "power-bi-supply-chain-analytics",
+        "description":  "Supply Chain Analytics Dashboard v1.7 | End-to-end strategic management with Power BI and DAX, focusing on data storytelling and global logistics insights.",
+        "language":  null,
+        "html_url":  "https://github.com/leoserpa/power-bi-supply-chain-analytics"
+    },
+    {
+        "name":  "personal-tech-advocate",
+        "description":  "🤖 An Autonomous AI Headhunter Team. Evaluates GitHub code quality, business impact, and cultural fit for Data \u0026 Engineering roles using Multi-Agent LLMs (Agno \u0026 Streamlit).",
+        "language":  "Python",
+        "html_url":  "https://github.com/leoserpa/personal-tech-advocate"
+    },
+    {
+        "name":  "agno-marketing-ai",
+        "description":  "Agência de Marketing Digital com IA: Agentes Autônomos (Agno + Streamlit)",
+        "language":  "Python",
+        "html_url":  "https://github.com/leoserpa/agno-marketing-ai"
+    },
+    {
+        "name":  "churn-prediction-xgboost-powerbi",
+        "description":  "Previsão de Churn Bancário com Machine Learning e Power BI",
+        "language":  "Jupyter Notebook",
+        "html_url":  "https://github.com/leoserpa/churn-prediction-xgboost-powerbi"
+    },
+    {
+        "name":  "eda-netflix-analysis",
+        "description":  "Dashboard Netflix - Análise Exploratória de Dados",
+        "language":  "Jupyter Notebook",
+        "html_url":  "https://github.com/leoserpa/eda-netflix-analysis"
+    },
+    {
+        "name":  "powerbi-superstore",
+        "description":  "Dashboards e análises no Power BI utilizando o dataset Superstore.",
+        "language":  null,
+        "html_url":  "https://github.com/leoserpa/powerbi-superstore"
+    },
+    {
+        "name":  "Rango-Serpa",
+        "description":  "Dashboard interativo Rango Serpa, desenvolvido com Streamlit para análise de dados de restaurantes do Zomato.",
+        "language":  "Python",
+        "html_url":  "https://github.com/leoserpa/Rango-Serpa"
+    }
+]
