@@ -1,3 +1,39 @@
+// ── CUSTOM CURSOR ── //
+(function () {
+    const dot  = document.querySelector('.cursor-dot');
+    const ring = document.querySelector('.cursor-ring');
+    const hand = document.querySelector('.cursor-hand');
+    if (!dot || !ring || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+
+    let mx = -100, my = -100, rx = -100, ry = -100;
+
+    document.addEventListener('mousemove', e => {
+        mx = e.clientX;
+        my = e.clientY;
+        // Hand tip aligns to pointer — offset so finger tip is at cursor hotspot
+        if (hand) hand.style.transform = `translate(${mx - 4}px, ${my - 2}px)`;
+    });
+    document.addEventListener('mouseleave', () => document.body.classList.add('cursor-hidden'));
+    document.addEventListener('mouseenter', () => document.body.classList.remove('cursor-hidden'));
+
+    // Hover detection on interactive elements
+    const interactiveSelector = 'a, button, [role="button"], input, textarea, select, .group';
+    document.addEventListener('mouseover', e => { if (e.target.closest(interactiveSelector)) document.body.classList.add('cursor-active'); });
+    document.addEventListener('mouseout',  e => { if (e.target.closest(interactiveSelector)) document.body.classList.remove('cursor-active'); });
+
+    (function loop() {
+        // Dot follows instantly
+        dot.style.transform  = `translate(${mx}px, ${my}px)`;
+
+        // Ring follows with lerp (smooth chase)
+        rx += (mx - rx) * 0.15;
+        ry += (my - ry) * 0.15;
+        ring.style.transform = `translate(${rx}px, ${ry}px)`;
+
+        requestAnimationFrame(loop);
+    })();
+})();
+
 // Inicializa o AOS (Animate On Scroll)
 AOS.init({
     duration: 1000,
@@ -45,7 +81,7 @@ const player = {
     x: gameCanvas.width / 2,
     y: gameCanvas.height - 80,
     radius: 35,
-    draw: function() {
+    draw: function () {
         this.y = gameCanvas.height - 80; // Mantém no fundo mesmo ao redimensionar
         ctx.save();
         ctx.beginPath();
@@ -54,7 +90,7 @@ const player = {
         ctx.clip(); // Corta em círculo
         ctx.drawImage(playerImg, this.x - this.radius, this.y - this.radius, this.radius * 2, this.radius * 2);
         ctx.restore();
-        
+
         // Borda do avatar
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
@@ -89,7 +125,7 @@ class Item {
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-        
+
         ctx.font = `${this.radius}px sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -124,15 +160,15 @@ class Particle {
 
 // Rastrear mouse
 window.addEventListener('mousemove', (e) => {
-    if(!isPlaying) return;
+    if (!isPlaying) return;
     mouseX = e.clientX;
 });
 // Rastrear touch no mobile
 window.addEventListener('touchmove', (e) => {
-    if(!isPlaying) return;
+    if (!isPlaying) return;
     e.preventDefault();
     mouseX = e.touches[0].clientX;
-}, {passive: false});
+}, { passive: false });
 
 // Loop principal do Jogo
 let frameCount = 0;
@@ -141,29 +177,29 @@ let lastFrameTime = 0;
 
 function animate() {
     if (!isPlaying) return;
-    
+
     // Solicita o próximo frame para garantir o loop ativo
     gameAnimationId = requestAnimationFrame(animate);
-    
+
     let now = Date.now();
     let elapsed = now - lastFrameTime;
-    
+
     // Throttle: Limita o jogo a ~60FPS. 
     // Telas mobile de 120Hz aceleram o requestAnimationFrame em touchmove. Isso fixa a velocidade.
-    if (elapsed < 16) return; 
-    
+    if (elapsed < 16) return;
+
     lastFrameTime = now - (elapsed % 16);
-    
+
     // Limpar tela
     ctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
-    
+
     // Suavizar movimento do jogador (aumentado o fator de 0.15 para 0.35 para ficar mais responsivo a 60fps)
     player.x += (mouseX - player.x) * 0.35;
-    
+
     // Restringir nas bordas
     if (player.x < player.radius) player.x = player.radius;
     if (player.x > gameCanvas.width - player.radius) player.x = gameCanvas.width - player.radius;
-    
+
     player.draw();
 
     // Spawner de itens
@@ -185,10 +221,10 @@ function animate() {
         if (distance < player.radius + item.radius) {
             // Pegou!
             score += item.value;
-            
+
             let formatVal = score * 1000;
             scoreDisplay.textContent = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(formatVal);
-            
+
             if (score < 0) {
                 scoreDisplay.classList.remove('text-emerald-400');
                 scoreDisplay.classList.add('text-red-500');
@@ -196,9 +232,9 @@ function animate() {
                 scoreDisplay.classList.remove('text-red-500');
                 scoreDisplay.classList.add('text-emerald-400');
             }
-            
+
             // Criar partículas
-            for(let p=0; p<8; p++) particles.push(new Particle(item.x, item.y, item.color));
+            for (let p = 0; p < 8; p++) particles.push(new Particle(item.x, item.y, item.color));
 
             items.splice(i, 1);
             continue;
@@ -216,14 +252,14 @@ function animate() {
         particles[i].draw();
         if (particles[i].life <= 0) particles.splice(i, 1);
     }
-    
+
     // Timer text no fundo
     let secLeft = Math.ceil(timeRemaining / 60);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
     ctx.font = 'bold 200px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(secLeft, gameCanvas.width/2, gameCanvas.height/2);
+    ctx.fillText(secLeft, gameCanvas.width / 2, gameCanvas.height / 2);
 
     frameCount++;
     timeRemaining--;
@@ -245,17 +281,17 @@ function startGame() {
     scoreDisplay.textContent = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(0);
     scoreDisplay.classList.remove('text-red-500');
     scoreDisplay.classList.add('text-emerald-400');
-    
+
     // Ocultar overlay/scroll e mostrar game
     document.body.style.overflow = 'hidden';
     startGameBtn.classList.add('hidden');
     gameOverPanel.classList.add('hidden');
     gameOverPanel.children[0].classList.replace('scale-100', 'scale-95');
     gameOverPanel.children[0].classList.replace('opacity-100', 'opacity-0');
-    
+
     gameCanvas.classList.remove('hidden');
     gameHUD.classList.remove('hidden');
-    
+
     resizeCanvas();
     animate();
 }
@@ -263,15 +299,15 @@ function startGame() {
 function endGame() {
     isPlaying = false;
     cancelAnimationFrame(gameAnimationId);
-    
+
     // Mostrar Painel Final
     gameHUD.classList.add('hidden');
     gameCanvas.classList.add('hidden');
-    
+
     let formatVal = score * 1000;
     finalScore.textContent = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(formatVal);
-    
-    if(score < 0) {
+
+    if (score < 0) {
         finalScore.className = "text-3xl font-bold font-mono text-red-500";
         gameOverMessage.innerHTML = 'Você estourou o budget! Parecia um autêntico <span class="text-red-500 font-bold">Analista Júnior</span>.';
     } else {
