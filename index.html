@@ -351,7 +351,7 @@
                     class="group block bg-surface rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform duration-300 text-left flex flex-col h-full">
                     <div class="h-44 overflow-hidden relative pt-6 px-6 bg-card">
                         <div class="absolute inset-0 bg-brandPurple/10"></div>
-                        <img src="https://images.unsplash.com/photo-1560415755-bd80d06eda60?auto=format&fit=crop&w=800&q=80"
+                        <img src="https://raw.githubusercontent.com/leoserpa/churn-prediction-xgboost-powerbi/main/screenshots/imagem2.png"
                             alt="Churn Prediction"
                             class="relative w-full h-full object-cover object-top rounded-t-md shadow-lg opacity-90 group-hover:opacity-100 group-hover:-translate-y-1 transition-all duration-300">
                     </div>
@@ -550,16 +550,31 @@
             <!-- GAME OVERLAY & UI -->
             <!-- Start Button -->
             <button id="startGameBtn"
-                class="fixed bottom-6 right-6 lg:bottom-10 lg:right-10 z-[60] bg-surface border border-subtle text-primary p-3 rounded-full shadow-2xl hover:border-brand hover:scale-110 transition-transform group flex items-center gap-2">
-                <svg class="w-6 h-6 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span
-                    class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 ease-in-out whitespace-nowrap text-xs font-semibold pr-2 opacity-0 group-hover:opacity-100">Data
-                    Hunter Mini-game</span>
+                class="fixed bottom-6 right-6 lg:bottom-10 lg:right-10 z-[60] group flex items-center focus:outline-none">
+                
+                <!-- Glowing Aura -->
+                <div class="absolute inset-0 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full blur-md opacity-30 group-hover:opacity-60 transition duration-500 animate-pulse"></div>
+                
+                <!-- Core Glass Button -->
+                <div class="relative flex items-center bg-[#16181D]/80 backdrop-blur-xl border border-white/10 p-2 rounded-full shadow-2xl transition-all duration-300 group-hover:border-white/20">
+                    
+                    <!-- Tech Icon Inner Circle -->
+                    <div class="bg-black/40 w-11 h-11 rounded-full flex items-center justify-center border border-white/5 shadow-inner">
+                        <svg class="w-5 h-5 text-emerald-400 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+
+                    <!-- Expandable Title -->
+                    <div class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] flex items-center opacity-0 group-hover:opacity-100">
+                        <span class="whitespace-nowrap text-xs font-mono font-medium tracking-wide text-gray-400 pl-3 pr-3">
+                            Simulador <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-cyan-400 font-bold">Data Hunter</span>
+                        </span>
+                    </div>
+                </div>
             </button>
 
             <!-- Game HUD -->
@@ -567,7 +582,7 @@
                 class="fixed top-0 left-0 w-full p-4 flex justify-between items-center z-[70] hidden pointer-events-none">
                 <div class="bg-surface/90 backdrop-blur border border-subtle px-4 py-2 rounded-lg pointer-events-auto">
                     <span class="text-xs text-secondary font-mono mr-2">ROI Gerado:</span>
-                    <span id="scoreDisplay" class="text-brand font-bold font-mono text-lg">$0</span>
+                    <span id="scoreDisplay" class="text-emerald-400 font-bold font-mono text-lg">R$ 0,00</span>
                 </div>
                 <button id="closeGameBtn"
                     class="bg-surface/90 backdrop-blur border border-subtle text-primary p-2 rounded-lg hover:border-brand pointer-events-auto">
@@ -588,7 +603,7 @@
                 <div
                     class="bg-surface border border-subtle rounded-2xl p-8 max-w-sm text-center shadow-2xl scale-95 opacity-0 transition-all duration-300 relative">
                     <h2 class="text-3xl font-extrabold text-primary mb-2">Simulação Encerrada</h2>
-                    <p class="text-secondary text-sm mb-6">Você operou como um autêntico <span
+                    <p id="gameOverMessage" class="text-secondary text-sm mb-6">Você operou como um autêntico <span
                             class="text-brand font-bold">Cientista Sênior</span>.</p>
                     <div class="bg-card rounded-lg p-4 mb-6 border border-subtle/50">
                         <span class="block text-xs text-secondary font-mono mb-1">ROI FINAL RETORNADO AO NEGÓCIO</span>

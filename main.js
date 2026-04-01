@@ -16,6 +16,7 @@ const gameHUD = document.getElementById('gameHUD');
 const scoreDisplay = document.getElementById('scoreDisplay');
 const gameOverPanel = document.getElementById('gameOverPanel');
 const finalScore = document.getElementById('finalScore');
+const gameOverMessage = document.getElementById('gameOverMessage');
 const ctx = gameCanvas.getContext('2d');
 
 let gameAnimationId;
@@ -156,8 +157,8 @@ function animate() {
     // Limpar tela
     ctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
     
-    // Suavizar movimento do jogador
-    player.x += (mouseX - player.x) * 0.15;
+    // Suavizar movimento do jogador (aumentado o fator de 0.15 para 0.35 para ficar mais responsivo a 60fps)
+    player.x += (mouseX - player.x) * 0.35;
     
     // Restringir nas bordas
     if (player.x < player.radius) player.x = player.radius;
@@ -184,7 +185,17 @@ function animate() {
         if (distance < player.radius + item.radius) {
             // Pegou!
             score += item.value;
-            scoreDisplay.textContent = `$${score}k`;
+            
+            let formatVal = score * 1000;
+            scoreDisplay.textContent = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(formatVal);
+            
+            if (score < 0) {
+                scoreDisplay.classList.remove('text-emerald-400');
+                scoreDisplay.classList.add('text-red-500');
+            } else {
+                scoreDisplay.classList.remove('text-red-500');
+                scoreDisplay.classList.add('text-emerald-400');
+            }
             
             // Criar partículas
             for(let p=0; p<8; p++) particles.push(new Particle(item.x, item.y, item.color));
@@ -231,7 +242,9 @@ function startGame() {
     lastFrameTime = Date.now();
     items = [];
     particles = [];
-    scoreDisplay.textContent = `$0k`;
+    scoreDisplay.textContent = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(0);
+    scoreDisplay.classList.remove('text-red-500');
+    scoreDisplay.classList.add('text-emerald-400');
     
     // Ocultar overlay/scroll e mostrar game
     document.body.style.overflow = 'hidden';
@@ -255,9 +268,16 @@ function endGame() {
     gameHUD.classList.add('hidden');
     gameCanvas.classList.add('hidden');
     
-    finalScore.textContent = `$${score}k`;
-    if(score < 0) finalScore.className = "text-3xl font-bold font-mono text-red-500";
-    else finalScore.className = "text-3xl font-bold font-mono text-emerald-400";
+    let formatVal = score * 1000;
+    finalScore.textContent = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(formatVal);
+    
+    if(score < 0) {
+        finalScore.className = "text-3xl font-bold font-mono text-red-500";
+        gameOverMessage.innerHTML = 'Você estourou o budget! Parecia um autêntico <span class="text-red-500 font-bold">Analista Júnior</span>.';
+    } else {
+        finalScore.className = "text-3xl font-bold font-mono text-emerald-400";
+        gameOverMessage.innerHTML = 'Você operou como um autêntico <span class="text-brand font-bold">Cientista Sênior</span>.';
+    }
 
     gameOverPanel.classList.remove('hidden');
     setTimeout(() => {
