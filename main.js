@@ -136,9 +136,22 @@ window.addEventListener('touchmove', (e) => {
 // Loop principal do Jogo
 let frameCount = 0;
 let timeRemaining = 30 * 60; // aprox 30 segundos a 60fps
+let lastFrameTime = 0;
 
 function animate() {
     if (!isPlaying) return;
+    
+    // Solicita o próximo frame para garantir o loop ativo
+    gameAnimationId = requestAnimationFrame(animate);
+    
+    let now = Date.now();
+    let elapsed = now - lastFrameTime;
+    
+    // Throttle: Limita o jogo a ~60FPS. 
+    // Telas mobile de 120Hz aceleram o requestAnimationFrame em touchmove. Isso fixa a velocidade.
+    if (elapsed < 16) return; 
+    
+    lastFrameTime = now - (elapsed % 16);
     
     // Limpar tela
     ctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
@@ -207,8 +220,6 @@ function animate() {
     // Fim do jogo?
     if (timeRemaining <= 0) {
         endGame();
-    } else {
-        gameAnimationId = requestAnimationFrame(animate);
     }
 }
 
@@ -217,6 +228,7 @@ function startGame() {
     score = 0;
     frameCount = 0;
     timeRemaining = 30 * 60; // 30segs
+    lastFrameTime = Date.now();
     items = [];
     particles = [];
     scoreDisplay.textContent = `$0k`;
