@@ -89,10 +89,11 @@
                 background: #E3646E;
                 border-radius: 50%;
                 position: fixed;
-                top: -4px; left: -4px;
+                top: 0; left: 0;
                 pointer-events: none;
                 z-index: 10000;
                 mix-blend-mode: difference;
+                transform: translate(-999px, -999px);
             }
 
             .cursor-ring {
@@ -101,9 +102,10 @@
                 border: 1.5px solid rgba(227, 100, 110, 0.35);
                 border-radius: 50%;
                 position: fixed;
-                top: -18px; left: -18px;
+                top: 0; left: 0;
                 pointer-events: none;
                 z-index: 9999;
+                transform: translate(-999px, -999px);
                 transition: width .25s cubic-bezier(.4,0,.2,1),
                             height .25s cubic-bezier(.4,0,.2,1),
                             border-color .25s,
@@ -147,9 +149,9 @@
             }
         }
 
-        /* Hide custom cursor on touch devices */
-        @media (hover: none) {
-            .cursor-dot, .cursor-ring { display: none !important; }
+        /* Hide custom cursor on ALL touch/mobile devices */
+        @media (hover: none), (pointer: coarse) {
+            .cursor-dot, .cursor-ring, .cursor-hand { display: none !important; }
         }
     </style>
 </head>
