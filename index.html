@@ -80,8 +80,11 @@
 
         /* ── Custom Cursor ── */
         @media (hover: hover) and (pointer: fine) {
+
             /* cursor:none applied by JS only after custom cursor is initialized */
-            body.cursor-ready * { cursor: none !important; }
+            body.cursor-ready * {
+                cursor: none !important;
+            }
 
             .cursor-dot {
                 width: 7px;
@@ -89,7 +92,8 @@
                 background: #E3646E;
                 border-radius: 50%;
                 position: fixed;
-                top: 0; left: 0;
+                top: 0;
+                left: 0;
                 pointer-events: none;
                 z-index: 10000;
                 mix-blend-mode: difference;
@@ -102,15 +106,16 @@
                 border: 1.5px solid rgba(227, 100, 110, 0.35);
                 border-radius: 50%;
                 position: fixed;
-                top: 0; left: 0;
+                top: 0;
+                left: 0;
                 pointer-events: none;
                 z-index: 9999;
                 transform: translate(-999px, -999px);
-                transition: width .25s cubic-bezier(.4,0,.2,1),
-                            height .25s cubic-bezier(.4,0,.2,1),
-                            border-color .25s,
-                            background .25s,
-                            opacity .25s;
+                transition: width .25s cubic-bezier(.4, 0, .2, 1),
+                    height .25s cubic-bezier(.4, 0, .2, 1),
+                    border-color .25s,
+                    background .25s,
+                    opacity .25s;
             }
 
             body.cursor-active .cursor-ring {
@@ -128,7 +133,8 @@
 
             .cursor-hand {
                 position: fixed;
-                top: 0; left: 0;
+                top: 0;
+                left: 0;
                 pointer-events: none;
                 z-index: 10001;
                 opacity: 0;
@@ -150,8 +156,14 @@
         }
 
         /* Hide custom cursor on ALL touch/mobile devices */
-        @media (hover: none), (pointer: coarse) {
-            .cursor-dot, .cursor-ring, .cursor-hand { display: none !important; }
+        @media (hover: none),
+        (pointer: coarse) {
+
+            .cursor-dot,
+            .cursor-ring,
+            .cursor-hand {
+                display: none !important;
+            }
         }
     </style>
 </head>
@@ -283,7 +295,7 @@
                 <div
                     class="absolute inset-0 rounded-full bg-gradient-to-r from-brand via-purple-500 to-cyan-400 animate-pulse opacity-75 blur-sm group-hover:opacity-100 transition duration-500">
                 </div>
-                <img src="https://github.com/leoserpa.png" alt="Leonardo Serpa"
+                <img src="assets/img/profile/leoserpa.png" alt="Leonardo Serpa"
                     class="relative w-full h-full object-cover rounded-full border-[3px] border-background z-10">
                 <!-- Tiny Green Code Badge -->
                 <div
@@ -315,35 +327,29 @@
                 <!-- Core Languages -->
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                        alt="Python" class="w-4 h-4"> Python
+                    <img src="assets/img/icons/python.svg" alt="Python" class="w-4 h-4"> Python
                 </div>
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL"
-                        class="w-4 h-4"> SQL
+                    <img src="assets/img/icons/mysql.svg" alt="SQL" class="w-4 h-4"> SQL
                 </div>
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg" alt="R"
-                        class="w-4 h-4"> R
+                    <img src="assets/img/icons/r.svg" alt="R" class="w-4 h-4"> R
                 </div>
 
                 <!-- Machine Learning & Data -->
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg"
-                        alt="Pandas" class="w-4 h-4"> Pandas
+                    <img src="assets/img/icons/pandas.svg" alt="Pandas" class="w-4 h-4"> Pandas
                 </div>
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg"
-                        alt="Scikit-Learn" class="w-4 h-4"> Scikit-Learn
+                    <img src="assets/img/icons/scikitlearn.svg" alt="Scikit-Learn" class="w-4 h-4"> Scikit-Learn
                 </div>
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg"
-                        alt="PyTorch" class="w-4 h-4"> PyTorch
+                    <img src="assets/img/icons/pytorch.svg" alt="PyTorch" class="w-4 h-4"> PyTorch
                 </div>
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
@@ -354,15 +360,13 @@
                 </div>
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg"
-                        alt="Jupyter" class="w-4 h-4"> Jupyter / AI
+                    <img src="assets/img/icons/jupyter.svg" alt="Jupyter" class="w-4 h-4"> Jupyter / AI
                 </div>
 
                 <!-- BI & Viz -->
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Power BI"
-                        class="w-4 h-4"> Power BI
+                    <img src="assets/img/icons/powerbi.svg" alt="Power BI" class="w-4 h-4"> Power BI
                 </div>
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
@@ -388,23 +392,19 @@
                 <!-- Infra & DevOps -->
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
-                        alt="AWS" class="w-6 h-6"> AWS
+                    <img src="assets/img/icons/aws.svg" alt="AWS" class="w-6 h-6"> AWS
                 </div>
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" alt="Azure"
-                        class="w-4 h-4"> Azure
+                    <img src="assets/img/icons/azure.svg" alt="Azure" class="w-4 h-4"> Azure
                 </div>
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg"
-                        alt="Oracle" class="w-4 h-4"> Oracle
+                    <img src="assets/img/icons/oracle.svg" alt="Oracle" class="w-4 h-4"> Oracle
                 </div>
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
-                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
-                        alt="Docker" class="w-4 h-4"> Docker
+                    <img src="assets/img/icons/docker.svg" alt="Docker" class="w-4 h-4"> Docker
                 </div>
                 <div
                     class="flex items-center gap-2 bg-surface rounded-full px-4 py-2 text-xs font-medium text-secondary hover:text-primary transition-colors border border-transparent hover:border-subtle/50">
@@ -441,8 +441,7 @@
                     class="group block bg-surface rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform duration-300 text-left flex flex-col h-full">
                     <div class="h-44 overflow-hidden relative pt-6 px-6 bg-card">
                         <div class="absolute inset-0 bg-brand/10"></div>
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
-                            alt="DAX Copilot"
+                        <img src="assets/img/projects/dax-copilot.png" alt="DAX Copilot"
                             class="relative w-full h-full object-cover object-top rounded-t-md shadow-lg opacity-90 group-hover:opacity-100 group-hover:-translate-y-1 transition-all duration-300">
                     </div>
                     <div class="p-6 flex-grow">
@@ -458,7 +457,7 @@
                     class="group block bg-surface rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform duration-300 text-left flex flex-col h-full">
                     <div class="h-44 overflow-hidden relative pt-6 px-6 bg-card">
                         <div class="absolute inset-0 bg-brandBlue/10"></div>
-                        <img src="https://i.ibb.co/cKzWqy3d/aaa.png" alt="Supply Chain"
+                        <img src="assets/img/projects/supply-chain.png" alt="Supply Chain"
                             class="relative w-full h-full object-cover object-top rounded-t-md shadow-lg opacity-90 group-hover:opacity-100 group-hover:-translate-y-1 transition-all duration-300">
                     </div>
                     <div class="p-6 flex-grow">
@@ -474,8 +473,7 @@
                     class="group block bg-surface rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform duration-300 text-left flex flex-col h-full">
                     <div class="h-44 overflow-hidden relative pt-6 px-6 bg-card">
                         <div class="absolute inset-0 bg-brandYellow/10"></div>
-                        <img src="https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&fit=crop&w=800&q=80"
-                            alt="Personal Tech Advocate"
+                        <img src="assets/img/projects/tech-advocate.jpg" alt="Personal Tech Advocate"
                             class="relative w-full h-full object-cover object-top rounded-t-md shadow-lg opacity-90 group-hover:opacity-100 group-hover:-translate-y-1 transition-all duration-300">
                     </div>
                     <div class="p-6 flex-grow">
@@ -491,8 +489,7 @@
                     class="group block bg-surface rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform duration-300 text-left flex flex-col h-full">
                     <div class="h-44 overflow-hidden relative pt-6 px-6 bg-card">
                         <div class="absolute inset-0 bg-brandPurple/10"></div>
-                        <img src="https://raw.githubusercontent.com/leoserpa/churn-prediction-xgboost-powerbi/main/screenshots/imagem2.png"
-                            alt="Churn Prediction"
+                        <img src="assets/img/projects/churn-prediction.png" alt="Churn Prediction"
                             class="relative w-full h-full object-cover object-top rounded-t-md shadow-lg opacity-90 group-hover:opacity-100 group-hover:-translate-y-1 transition-all duration-300">
                     </div>
                     <div class="p-6 flex-grow">
@@ -508,8 +505,7 @@
                     class="group block bg-surface rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform duration-300 text-left flex flex-col h-full">
                     <div class="h-44 overflow-hidden relative pt-6 px-6 bg-card">
                         <div class="absolute inset-0 bg-brandGreen/10"></div>
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
-                            alt="Agno Marketing"
+                        <img src="assets/img/projects/marketing-ai.jpg" alt="Agno Marketing"
                             class="relative w-full h-full object-cover object-top rounded-t-md shadow-lg opacity-90 group-hover:opacity-100 group-hover:-translate-y-1 transition-all duration-300">
                     </div>
                     <div class="p-6 flex-grow">
@@ -525,8 +521,7 @@
                     class="group block bg-surface rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform duration-300 text-left flex flex-col h-full">
                     <div class="h-44 overflow-hidden relative pt-6 px-6 bg-card">
                         <div class="absolute inset-0 bg-brand/10"></div>
-                        <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=800&q=80"
-                            alt="Rango Serpa"
+                        <img src="assets/img/projects/rango-serpa.jpg" alt="Rango Serpa"
                             class="relative w-full h-full object-cover object-top rounded-t-md shadow-lg opacity-90 group-hover:opacity-100 group-hover:-translate-y-1 transition-all duration-300">
                     </div>
                     <div class="p-6 flex-grow">
@@ -816,9 +811,9 @@
             </filter>
             <!-- Hand shape -->
             <path filter="url(#handGlow)" fill="#E2E4E9" stroke="#16181D" stroke-width="1"
-                d="M10 18V7.5a1.5 1.5 0 0 1 3 0V14a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v6c0 3.314-2.686 6-6 6h-2.343C11.464 28 9 25.536 9 22.5L7.207 20.707a1 1 0 0 1 0-1.414l.5-.5A1.5 1.5 0 0 1 10 18z"/>
+                d="M10 18V7.5a1.5 1.5 0 0 1 3 0V14a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v6c0 3.314-2.686 6-6 6h-2.343C11.464 28 9 25.536 9 22.5L7.207 20.707a1 1 0 0 1 0-1.414l.5-.5A1.5 1.5 0 0 1 10 18z" />
             <!-- Pointing finger highlight -->
-            <rect x="11.5" y="5" width="2" height="7" rx="1" fill="rgba(227,100,110,0.25)"/>
+            <rect x="11.5" y="5" width="2" height="7" rx="1" fill="rgba(227,100,110,0.25)" />
         </svg>
     </div>
 
