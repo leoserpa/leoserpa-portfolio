@@ -80,7 +80,8 @@
 
         /* ── Custom Cursor ── */
         @media (hover: hover) and (pointer: fine) {
-            * { cursor: none !important; }
+            /* cursor:none applied by JS only after custom cursor is initialized */
+            body.cursor-ready * { cursor: none !important; }
 
             .cursor-dot {
                 width: 7px;
@@ -821,7 +822,7 @@
 
     <!-- Scripts da Interação -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="main.js"></script>
+    <script src="main.js?v=3"></script>
 </body>
 
 </html>

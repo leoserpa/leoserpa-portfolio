@@ -5,31 +5,28 @@
     const hand = document.querySelector('.cursor-hand');
     if (!dot || !ring || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
 
+    // Signal CSS to hide native cursor (only after JS confirms it's running)
+    document.body.classList.add('cursor-ready');
+
     let mx = -100, my = -100, rx = -100, ry = -100;
 
     document.addEventListener('mousemove', e => {
         mx = e.clientX;
         my = e.clientY;
-        // Hand tip aligns to pointer — offset so finger tip is at cursor hotspot
         if (hand) hand.style.transform = `translate(${mx - 4}px, ${my - 2}px)`;
     });
     document.addEventListener('mouseleave', () => document.body.classList.add('cursor-hidden'));
     document.addEventListener('mouseenter', () => document.body.classList.remove('cursor-hidden'));
 
-    // Hover detection on interactive elements
     const interactiveSelector = 'a, button, [role="button"], input, textarea, select, .group';
     document.addEventListener('mouseover', e => { if (e.target.closest(interactiveSelector)) document.body.classList.add('cursor-active'); });
     document.addEventListener('mouseout',  e => { if (e.target.closest(interactiveSelector)) document.body.classList.remove('cursor-active'); });
 
     (function loop() {
-        // Dot follows instantly
         dot.style.transform  = `translate(${mx}px, ${my}px)`;
-
-        // Ring follows with lerp (smooth chase)
         rx += (mx - rx) * 0.15;
         ry += (my - ry) * 0.15;
         ring.style.transform = `translate(${rx}px, ${ry}px)`;
-
         requestAnimationFrame(loop);
     })();
 })();
